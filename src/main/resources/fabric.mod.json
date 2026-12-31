@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "trialchamberreset",
+	"version": "${version}",
+	"name": "Trial Chamber Reset Button",
+	"description": "Instantly reset Trial Chamber 30-minute spawner cooldowns (and optionally Vaults) via a sleek Veinminer-inspired UI, keybinds, or commands.",
+	"authors": [
+		"Raf Bradey"
+	],
+	"license": "MIT",
+	"icon": "assets/trialchamberreset/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.trialchamberreset.TrialChamberResetMod"
+		],
+		"client": [
+			"com.trialchamberreset.client.TrialChamberResetClient"
+		]
+	},
+	"mixins": [
+		"trialchamberreset.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.0",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
