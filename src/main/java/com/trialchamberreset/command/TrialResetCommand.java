@@ -1,8 +1,6 @@
 package com.trialchamberreset.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.trialchamberreset.ResetMode;
 import com.trialchamberreset.ResetOptions;
@@ -11,6 +9,8 @@ import com.trialchamberreset.TrialChamberResetService;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -23,30 +23,30 @@ public final class TrialResetCommand {
 				.executes(ctx -> executeReset(ctx, ResetMode.ENTIRE_CHAMBER, ResetOptions.DEFAULT))
 				.then(Commands.literal("entire")
 						.executes(ctx -> executeReset(ctx, ResetMode.ENTIRE_CHAMBER, ResetOptions.DEFAULT))
-						.then(Commands.argument("resetVaults", BoolArgumentType.bool())
+						.then(Commands.argument("resetVaults", BooleanArgument.bool())
 								.executes(ctx -> executeReset(ctx, ResetMode.ENTIRE_CHAMBER,
-										withVaults(BoolArgumentType.getBool(ctx, "resetVaults"))))))
+										withVaults(BooleanArgument.getBool(ctx, "resetVaults"))))))
 				.then(Commands.literal("room")
 						.executes(ctx -> executeReset(ctx, ResetMode.CURRENT_ROOM, ResetOptions.DEFAULT))
-						.then(Commands.argument("resetVaults", BoolArgumentType.bool())
+						.then(Commands.argument("resetVaults", BooleanArgument.bool())
 								.executes(ctx -> executeReset(ctx, ResetMode.CURRENT_ROOM,
-										withVaults(BoolArgumentType.getBool(ctx, "resetVaults"))))))
+										withVaults(BooleanArgument.getBool(ctx, "resetVaults"))))))
 				.then(Commands.literal("nearest")
 						.executes(ctx -> executeReset(ctx, ResetMode.NEAREST_CHAMBER, ResetOptions.DEFAULT))
-						.then(Commands.argument("resetVaults", BoolArgumentType.bool())
+						.then(Commands.argument("resetVaults", BooleanArgument.bool())
 								.executes(ctx -> executeReset(ctx, ResetMode.NEAREST_CHAMBER,
-										withVaults(BoolArgumentType.getBool(ctx, "resetVaults"))))))
+										withVaults(BooleanArgument.getBool(ctx, "resetVaults"))))))
 				.then(Commands.literal("spawner")
 						.executes(ctx -> executeReset(ctx, ResetMode.NEAREST_SPAWNER, ResetOptions.DEFAULT)))
 				.then(Commands.literal("radius")
-						.then(Commands.argument("blocks", IntegerArgumentType.integer(4, 128))
+						.then(Commands.argument("blocks", IntegerArgument.integer(4, 128))
 								.executes(ctx -> executeReset(ctx, ResetMode.CUSTOM_RADIUS,
-										withRadius(IntegerArgumentType.getInteger(ctx, "blocks"), false)))
-								.then(Commands.argument("resetVaults", BoolArgumentType.bool())
+										withRadius(IntegerArgument.getInteger(ctx, "blocks"), false)))
+								.then(Commands.argument("resetVaults", BooleanArgument.bool())
 										.executes(ctx -> executeReset(ctx, ResetMode.CUSTOM_RADIUS,
 												withRadius(
-														IntegerArgumentType.getInteger(ctx, "blocks"),
-														BoolArgumentType.getBool(ctx, "resetVaults")))))))
+														IntegerArgument.getInteger(ctx, "blocks"),
+														BooleanArgument.getBool(ctx, "resetVaults")))))))
 				.then(Commands.literal("status")
 						.executes(TrialResetCommand::executeStatus))
 		);
