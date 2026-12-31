@@ -168,16 +168,18 @@ public final class TrialResetScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		this.clickZones.clear();
-		int mouseX = graphics.mouseX();
-		int mouseY = graphics.mouseY();
-
-		// 1. Blurred live in-world backdrop (matching Veinminer screenshot)
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		if (this.minecraft != null && this.minecraft.level != null) {
 			this.extractBlurredBackground(graphics);
 		}
 		graphics.fill(0, 0, this.width, this.height, COL_BACKDROP);
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		this.clickZones.clear();
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 
 		// Compute responsive layout
 		int marginX = Math.max(18, Math.min(44, this.width / 16));

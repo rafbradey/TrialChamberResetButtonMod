@@ -20,10 +20,6 @@ public final class TrialResetCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("trialreset")
-				.requires(source -> {
-					ServerPlayer player = source.getPlayer();
-					return player == null || TrialChamberResetService.hasPermission(player);
-				})
 				.executes(ctx -> executeReset(ctx, ResetMode.ENTIRE_CHAMBER, ResetOptions.DEFAULT))
 				.then(Commands.literal("entire")
 						.executes(ctx -> executeReset(ctx, ResetMode.ENTIRE_CHAMBER, ResetOptions.DEFAULT))
@@ -101,6 +97,10 @@ public final class TrialResetCommand {
 		ServerPlayer player = ctx.getSource().getPlayer();
 		if (player == null) {
 			ctx.getSource().sendFailure(Component.literal("This command must be run by a player."));
+			return 0;
+		}
+		if (!TrialChamberResetService.hasPermission(player)) {
+			ctx.getSource().sendFailure(Component.literal("[Trial Reset] Permission denied: Operator permission required on this server."));
 			return 0;
 		}
 		ScanSummary s = TrialChamberResetService.scan(player, ResetOptions.DEFAULT);
